@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Argument · On the Metro.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body class="page-argument">
+  <header class="nav">
+    <a class="nav-item" href="index.html">Home</a>
+    <div class="dropdown" id="hub">
+      <button class="nav-item" id="hub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="hub-menu">
+        Artifact Hub
+        <img class="chev" src="assets/chevron-down.svg" alt="">
+      </button>
+      <div class="menu" id="hub-menu" role="menu">
+        <a class="menu-item" role="menuitem" href="artifacts.html">
+          <span class="menu-text">
+            <span class="menu-title">Artifacts and Analysis</span>
+            <span class="menu-more"><span class="menu-desc">View our findings on mega-events and the LA Metro.</span></span>
+          </span>
+          <span class="menu-count">(5 count)</span>
+        </a>
+        <a class="menu-item" role="menuitem" href="argument.html">
+          <span class="menu-text">
+            <span class="menu-title">Our Argument</span>
+            <span class="menu-more"><span class="menu-desc">Read about how our artifacts meet to the bigger question.</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a class="nav-item" href="about.html">About Us</a>
+  </header>
+
+  <main class="artifacts argument">
+    <section class="art-hero">
+      <h1>Comb through our Argument</h1>
+      <p>Scroll through the paper and check for works cited.</p>
+    </section>
+
+    <div class="art-preview-wrap">
+      <div class="arg-viewer">
+        <div class="viewer-scroll active" tabindex="0" aria-label="Final Argument: On the Metro (scroll the paper)">
+          <div class="paper-page" style="height:1008.8px"><img src="assets/argument/page1.jpg" alt="Final Argument: On the Metro, page 1" width="780" height="1009" style="height:100.4%;top:-0.39%"></div>
+          <div class="paper-page" style="height:1010.1px"><img src="assets/argument/page2.jpg" alt="Final Argument: On the Metro, page 2" width="780" height="1010" loading="lazy" style="height:100.27%;top:-0.26%"></div>
+          <div class="paper-page" style="height:1010.1px"><img src="assets/argument/page3.jpg" alt="Final Argument: On the Metro, page 3" width="780" height="1010" loading="lazy" style="height:100.27%;top:-0.26%"></div>
+          <div class="paper-page" style="height:1010.1px"><img src="assets/argument/page4.jpg" alt="Final Argument: On the Metro, page 4" width="780" height="1010" loading="lazy" style="height:100.27%;top:-0.25%"></div>
+          <div class="paper-page" style="height:1010.1px"><img src="assets/argument/page5.jpg" alt="Final Argument: On the Metro, page 5" width="780" height="1010" loading="lazy" style="height:100.27%;top:0.01%"></div>
+          <div class="paper-page" style="height:1011.4px"><img src="assets/argument/page6.jpg" alt="Final Argument: On the Metro, page 6" width="780" height="1011" loading="lazy" style="height:100.14%;top:-0.1%"></div>
+          <div class="paper-page" style="height:1011.4px"><img src="assets/argument/page7.jpg" alt="Final Argument: On the Metro, page 7" width="780" height="1011" loading="lazy" style="height:100.14%;top:0.04%"></div>
+          <div class="paper-page" style="height:1011.4px"><img src="assets/argument/page8.jpg" alt="Final Argument: On the Metro, page 8" width="780" height="1011" loading="lazy" style="height:100.14%;top:0.02%"></div>
+        </div>
+      </div>
+      <div class="art-fade"></div>
+    </div>
+
+    <section class="about-collage art-collage arg-collage" aria-hidden="true">
+      <div class="about-collage-inner">
+        <img class="c" src="assets/img5.png" alt="" style="left:467px;top:307px;width:370px;height:246px">
+        <img class="c" src="assets/img1.png" alt="" style="left:0;top:228px;width:232px;height:203px">
+        <img class="c c2" src="assets/img2.png" alt="" style="left:334px;top:0;width:180px;height:217px">
+        <img class="c" src="assets/img3.png" alt="" style="left:267px;top:251px;width:164px;height:226px">
+        <img class="c" src="assets/img4.png" alt="" style="left:64px;top:75px;width:202px;height:114px">
+        <img class="c" src="assets/img6.png" alt="" style="left:581px;top:108px;width:300px;height:168px">
+      </div>
+      <div class="about-collage-fade"></div>
+    </section>
+  </main>
+
+  <script>
+    // Page transitions: ease content out, then navigate (the new page eases in via CSS).
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+        e.preventDefault();
+        if (reduce) { location.href = url.href; return; }
+        document.documentElement.classList.add('is-leaving');
+        setTimeout(() => { location.href = url.href; }, 280);
+      });
+      // Coming back via the browser's back button can restore the faded-out page; reset it.
+      addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+    })();
+  </script>
+  <script>
+    // Artifact Hub dropdown (inlined so it works however the page is opened)
+    (() => {
+      const hub = document.getElementById('hub');
+      const toggle = document.getElementById('hub-toggle');
+      const setOpen = open => { toggle.setAttribute('aria-expanded', open); hub.classList.toggle('open', open); };
+      toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!hub.classList.contains('open')); });
+      // Any [data-open-hub] link (e.g. "Artifact Hub" in the footer) opens the menu at the top of the page.
+      document.querySelectorAll('[data-open-hub]').forEach(el => el.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (getComputedStyle(hub.closest('.nav')).position !== 'fixed') window.scrollTo({ top: 0, behavior: 'smooth' });
+        setOpen(true); toggle.focus({ preventScroll: true });
+      }));
+      hub.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', e => { if (!hub.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && hub.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // Scroll hand-off: the preview box scrolls on its own, but it must never trap the page.
+    // While the page itself is moving, or when the box is already at its top/bottom edge in the
+    // direction you're scrolling, the wheel / trackpad motion goes to the page instead.
+    // (Otherwise, with the pointer over the preview, scrolling back up can stall part-way.)
+    let lastPageScroll = 0;
+    addEventListener('scroll', () => { lastPageScroll = performance.now(); }, { passive: true });
+    document.querySelectorAll('.viewer-scroll').forEach(box => {
+      box.addEventListener('wheel', e => {
+        if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // pinch-zoom / sideways: leave alone
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+        e.preventDefault();
+        if (performance.now() - lastPageScroll < 200) {            // page is mid-scroll: keep it moving
+          window.scrollBy({ top: dy, behavior: 'instant' });
+          return;
+        }
+        // Otherwise the box takes what it can, and any leftover motion carries on to the page.
+        const room = dy < 0 ? box.scrollTop : box.scrollHeight - box.clientHeight - box.scrollTop;
+        const used = Math.sign(dy) * Math.min(Math.abs(dy), Math.max(0, room));
+        if (used) box.scrollTop += used;
+        if (dy - used) window.scrollBy({ top: dy - used, behavior: 'instant' });
+      }, { passive: false });
+    });
+
+  </script>
+</body>
+</html>
