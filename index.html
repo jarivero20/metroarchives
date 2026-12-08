@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
   <header class="nav">
@@ -41,17 +41,6 @@
     <section class="scrolly" id="scrolly">
       <div class="stage">
         <div class="canvas" id="canvas">
-          <div class="hero" id="hero">
-            <div class="hero-title">
-              <h1>On the Metro.</h1>
-              <p>From 2017 to the future 2028 Olympic and Paralympic Games, this archive looks at how mega-events in Los Angeles reshape a car-centered city into a public transit-dependent one for the world’s visitors.</p>
-            </div>
-            <div class="hero-intro">
-              <p>Welcome to the Metro archive! This document-first archive brings various transit project discussion together, along with public-facing articles.<br><br>Here, you’ll get to uncover the mysteries behind transit infrastructure and what ideas actually get built.</p>
-              <a class="btn" href="#scrolly" id="uncover">Uncover more <img src="assets/chevron-right.svg" alt=""></a>
-            </div>
-          </div>
-
           <!-- data-a = collapsed position, data-b = spread position (canvas px) -->
           <img class="c" src="assets/img5.png" alt="" style="width:370px;height:246px" data-a="784,736" data-b="1046,577" data-d="0.10">
           <img class="c" src="assets/img1.png" alt="" style="width:232px;height:203px" data-a="317,657" data-b="123,620" data-d="0.04">
@@ -63,6 +52,17 @@
           <div class="fade"></div>
           <p class="tagline" id="tagline"><em>transit. venues. tourists. routes.</em><br><span>what makes transit impactful?</span></p>
         </div>
+        <!-- Hero text lives outside the scaled canvas so it always stays at its true size -->
+      <div class="hero" id="hero">
+        <div class="hero-title">
+          <h1>On the Metro.</h1>
+          <p>From 2017 to the future 2028 Olympic and Paralympic Games, this archive looks at how mega-events in Los Angeles reshape a car-centered city into a public transit-dependent one for the world’s visitors.</p>
+        </div>
+        <div class="hero-intro">
+          <p>Welcome to the Metro archive! This document-first archive brings various transit project discussion together, along with public-facing articles.<br><br>Here, you’ll get to uncover the mysteries behind transit infrastructure and what ideas actually get built.</p>
+          <a class="btn" href="artifacts.html">Uncover more <img src="assets/chevron-right.svg" alt=""></a>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -131,22 +131,28 @@
       return { el, dx: bx - ax, dy: by - ay, d: +el.dataset.d || 0 };
     });
     const clamp = v => Math.min(1, Math.max(0, v));
-    const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    // smootherstep: zero velocity AND zero acceleration at both ends, so motion starts and lands softly
+    const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
     const range = (p, a, b) => clamp((p - a) / (b - a));
 
-    const SPREAD_DIST = 900;      // px of scrolling while the stage is pinned
+    const SPREAD_DIST = 1600;     // px of scrolling while the stage is pinned (longer = gentler motion)
     const FOCUS_Y = 560;          // design-y kept centred in the window while pinned
     const stage = scrolly.querySelector('.stage');
     let stickyTop = 0;
     function fit() {
-      // Match Figma sizes 1:1; only shrink when the window is narrower than the design.
+      // Collage matches Figma 1:1 and only shrinks when the window is narrower than the design.
       const s = Math.min(document.documentElement.clientWidth / DESIGN_W, 1);
-      const stageH = DESIGN_H * s, vh = innerHeight;
+      // The hero text never scales, so on narrow windows it can grow taller than the room above the
+      // collage. Slide the collage down by exactly the shortfall so the two never overlap.
+      const heroBottom = hero.offsetTop + hero.offsetHeight;
+      const off = Math.max(0, Math.round(heroBottom + 24 - 429 * s));   // 429 = top of the highest photo
+      const stageH = DESIGN_H * s + off, vh = innerHeight;
       canvas.style.setProperty('--s', s);
+      canvas.style.top = off + 'px';
       stage.style.height = stageH + 'px';
       scrolly.style.height = stageH + SPREAD_DIST + 'px';
       // Pin so the collage stays in view; never leave a gap above or below the stage.
-      stickyTop = Math.min(0, Math.max(vh - stageH, vh / 2 - FOCUS_Y * s));
+      stickyTop = Math.min(0, Math.max(vh - stageH, vh / 2 - (FOCUS_Y * s + off)));
       stage.style.top = stickyTop + 'px';
     }
     function target() {
@@ -154,37 +160,36 @@
     }
     function render(p) {
       for (const { el, dx, dy, d } of pics) {
-        const e = easeInOutCubic(range(p, d, d + 0.8));
-        el.style.transform = `translate(${dx * e}px, ${dy * e}px)`;
+        const e = ease(range(p, d, d + 0.85));
+        el.style.transform = `translate3d(${(dx * e).toFixed(2)}px, ${(dy * e).toFixed(2)}px, 0)`;
       }
-      const h = easeInOutCubic(range(p, 0, 0.45));
-      hero.style.opacity = 1 - h;
-      hero.style.transform = `translateY(${-60 * h}px)`;
+      const h = ease(range(p, 0, 0.4));
+      hero.style.opacity = (1 - h).toFixed(3);
+      hero.style.transform = `translate3d(0, ${(-48 * h).toFixed(2)}px, 0)`;
       hero.style.pointerEvents = h > 0.5 ? 'none' : '';
-      const t = easeInOutCubic(range(p, 0.55, 0.95));
-      tagline.style.opacity = t;
-      tagline.style.transform = `translateY(${16 * (1 - t)}px)`;
+      const t = ease(range(p, 0.6, 1));
+      tagline.style.opacity = t.toFixed(3);
+      tagline.style.transform = `translate3d(0, ${(18 * (1 - t)).toFixed(2)}px, 0)`;
     }
 
-    // Smoothly chase the scroll position so motion eases instead of snapping.
-    let shown = target(), raf = 0;
-    function tick() {
+    // Glide toward the scroll position. Time-based, so it feels identical at 60Hz and 120Hz,
+    // and eases out smoothly when you stop instead of snapping.
+    const TAU = 0.18;                      // seconds: higher = silkier but laggier
+    let shown = target(), raf = 0, last = 0;
+    function tick(now) {
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
+      last = now;
       const goal = target();
-      shown += (goal - shown) * (reduce ? 1 : 0.12);
-      if (Math.abs(goal - shown) < 0.0005) shown = goal;
+      shown += (goal - shown) * (reduce ? 1 : 1 - Math.exp(-dt / TAU));
+      if (Math.abs(goal - shown) < 0.0002) shown = goal;
       render(shown);
-      raf = shown === goal ? 0 : requestAnimationFrame(tick);
+      if (shown === goal) { raf = 0; last = 0; } else raf = requestAnimationFrame(tick);
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { fit(); kick(); });
     fit(); render(shown);
-
-    // "Uncover more" scrolls down through the collage spread.
-    document.getElementById('uncover').addEventListener('click', e => {
-      e.preventDefault();
-      window.scrollTo({ top: scrolly.offsetTop - stickyTop + SPREAD_DIST, behavior: 'smooth' });
-    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); kick(); });
   </script>
 </body>
 </html>

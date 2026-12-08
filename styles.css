@@ -79,8 +79,9 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 }
 
 /* Hero */
+/* Not part of the scaled canvas: text keeps its real size at any window width */
 .hero {
-  position: absolute; top: 140px; left: 160px; width: 1239px; z-index: 2;
+  position: absolute; top: 140px; left: max(20px, calc(50% - 596px)); width: min(1239px, calc(100% - 40px)); z-index: 2;
   display: flex; justify-content: space-between; align-items: flex-start;
   will-change: opacity, transform;
 }
@@ -313,6 +314,11 @@ button.list-item:hover { background: #fafafa; }
 .page-argument .art-preview-wrap { width: 1239px; max-width: calc(100% - 40px); margin-left: max(20px, calc(50% - 596px)); }
 .page-argument .art-fade { height: 345px; left: -160px; right: -160px; }
 .arg-collage { margin-top: 196px; }
+
+@media (max-width: 960px) {
+  .hero { flex-direction: column; gap: 16px; }
+  .hero-title, .hero-intro { width: 100%; }
+}
 
 @media (max-width: 900px) {
   .art-preview, .art-detail { flex-direction: column; height: auto; }
