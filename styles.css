@@ -240,6 +240,9 @@ button.list-item:hover { background: #fafafa; }
 .viewer-scroll.active { display: flex; animation: page-in var(--dur) var(--ease) backwards; }
 .viewer-scroll::-webkit-scrollbar { display: none; }
 .viewer-scroll img { display: block; width: 100%; height: auto; flex-shrink: 0; background: #f3f3f3; }
+/* Cover shown cropped to its top part, exactly as framed in the design (558 x 460) */
+.viewer-scroll .page-crop { position: relative; width: 100%; aspect-ratio: 558 / 460; overflow: hidden; flex-shrink: 0; background: #f3f3f3; }
+.viewer-scroll .page-crop img { position: absolute; top: 0; left: 0; width: 100.08%; height: 157.91%; max-width: none; }
 .pill {
   position: absolute; top: 18px; right: 18px; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px;
