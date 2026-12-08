@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us · On the Metro.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body class="page-about">
+  <header class="nav">
+    <a class="nav-item" href="index.html">Home</a>
+    <div class="dropdown" id="hub">
+      <button class="nav-item" id="hub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="hub-menu">
+        Artifact Hub
+        <img class="chev" src="assets/chevron-down.svg" alt="">
+      </button>
+      <div class="menu" id="hub-menu" role="menu">
+        <a class="menu-item" role="menuitem" href="artifacts.html">
+          <span class="menu-text">
+            <span class="menu-title">Artifacts and Analysis</span>
+            <span class="menu-more"><span class="menu-desc">View our findings on mega-events and the LA Metro.</span></span>
+          </span>
+          <span class="menu-count">(5 count)</span>
+        </a>
+        <a class="menu-item" role="menuitem" href="argument.html">
+          <span class="menu-text">
+            <span class="menu-title">Our Argument</span>
+            <span class="menu-more"><span class="menu-desc">Read about how our artifacts meet to the bigger question.</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a class="nav-item" href="about.html" aria-current="page">About Us</a>
+  </header>
+
+  <main class="about">
+    <section class="about-hero">
+      <h1>About us.</h1>
+      <p>Get to know who we are and everything under the sun.</p>
+    </section>
+
+    <div class="about-body">
+      <!-- Team: the selected member's photo is shown large -->
+      <section class="team" aria-label="Team">
+        <div class="team-photos">
+          <button class="photo big" data-person="carmen" aria-label="Show Carmen Ng">
+            <img src="assets/photo-carmen.png" alt="Carmen Ng" style="width:128.92%;height:193.37%;left:-13.51%;top:-46.21%">
+          </button>
+          <button class="photo" data-person="jordan" aria-label="Show Jordan Rivero">
+            <img src="assets/photo-jordan.jpg" alt="Jordan Rivero" style="width:286.14%;height:188.18%;left:-105.68%;top:-32.56%">
+          </button>
+        </div>
+        <div class="list team-list">
+          <button class="list-item" data-person="jordan">
+            <span class="list-title">Jordan Rivero</span>
+            <span class="member-more"><span class="list-desc">4th year extended · Comms, Dance &amp; Digital Humanities</span></span>
+          </button>
+          <button class="list-item active" data-person="carmen">
+            <span class="list-title">Carmen Ng</span>
+            <span class="member-more"><span class="list-desc">4th year · Cognitive Science &amp; Digital Humanities</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>How did we build out this archive?</h2>
+        <div class="band-body">
+          <p>This archive was made using Figma, Claude, and GitHub to create, encode, and launch respectively. It was worked on collectively, compiling all of our findings and visual elements into a single display.</p>
+          <a class="btn" href="artifacts.html">Go to the archive <img src="assets/chevron-right.svg" alt=""></a>
+        </div>
+      </section>
+
+      <section class="who">
+        <h2>Who is this for?</h2>
+        <div class="who-body">
+          <p>We created this archive for our Digital Humanities 150 final project, but it can be used by anyone for preliminary research or to just to look at.</p>
+          <button class="btn btn-dark credits-toggle" id="credits-toggle" aria-expanded="true" aria-controls="credits">
+            <span>Close source credits</span>
+            <img src="assets/chevron-dark.svg" alt="">
+          </button>
+        </div>
+        <div class="credits" id="credits">
+          <div class="list credits-list">
+            <div class="list-item">
+              <span class="list-title">LA Metro Board</span>
+              <span class="list-desc">Meeting Minutes, Reports (2017-2024)</span>
+            </div>
+            <div class="list-item">
+              <span class="list-title">LAist, Santa Monica Daily Press, The Spectrum</span>
+            </div>
+            <div class="list-item">
+              <span class="list-title">CA.gov</span>
+              <span class="list-desc">Environmental Justice Technical Report</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="about-collage" aria-hidden="true">
+      <div class="about-collage-inner">
+        <img class="c" src="assets/img5.png" alt="" style="left:467px;top:307px;width:370px;height:246px">
+        <img class="c" src="assets/img1.png" alt="" style="left:0;top:228px;width:232px;height:203px">
+        <img class="c c2" src="assets/img2.png" alt="" style="left:334px;top:0;width:180px;height:217px">
+        <img class="c" src="assets/img3.png" alt="" style="left:267px;top:251px;width:164px;height:226px">
+        <img class="c" src="assets/img4.png" alt="" style="left:64px;top:75px;width:202px;height:114px">
+        <img class="c" src="assets/img6.png" alt="" style="left:581px;top:108px;width:300px;height:168px">
+      </div>
+      <div class="about-collage-fade"></div>
+    </section>
+  </main>
+
+  <script>
+    // Page transitions: ease content out, then navigate (the new page eases in via CSS).
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+        e.preventDefault();
+        if (reduce) { location.href = url.href; return; }
+        document.documentElement.classList.add('is-leaving');
+        setTimeout(() => { location.href = url.href; }, 280);
+      });
+      // Coming back via the browser's back button can restore the faded-out page; reset it.
+      addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+    })();
+  </script>
+  <script>
+    // Artifact Hub dropdown (inlined so it works however the page is opened)
+    (() => {
+      const hub = document.getElementById('hub');
+      const toggle = document.getElementById('hub-toggle');
+      const setOpen = open => { toggle.setAttribute('aria-expanded', open); hub.classList.toggle('open', open); };
+      toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!hub.classList.contains('open')); });
+      // Any [data-open-hub] link (e.g. "Artifact Hub" in the footer) opens the menu at the top of the page.
+      document.querySelectorAll('[data-open-hub]').forEach(el => el.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (getComputedStyle(hub.closest('.nav')).position !== 'fixed') window.scrollTo({ top: 0, behavior: 'smooth' });
+        setOpen(true); toggle.focus({ preventScroll: true });
+      }));
+      hub.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', e => { if (!hub.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && hub.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // Team: selecting a member (name or photo) makes their photo the large one.
+    const photos = [...document.querySelectorAll('.photo')];
+    const rows = [...document.querySelectorAll('.team-list .list-item')];
+    function select(person) {
+      photos.forEach(p => p.classList.toggle('big', p.dataset.person === person));
+      rows.forEach(r => {
+        const on = r.dataset.person === person;
+        r.classList.toggle('active', on);
+        r.setAttribute('aria-pressed', on);
+      });
+    }
+    [...photos, ...rows].forEach(el => el.addEventListener('click', () => select(el.dataset.person)));
+    select('carmen');
+
+    // Source credits: collapse / expand
+    const creditsToggle = document.getElementById('credits-toggle');
+    const credits = document.getElementById('credits');
+    creditsToggle.addEventListener('click', () => {
+      const open = creditsToggle.getAttribute('aria-expanded') !== 'true';
+      creditsToggle.setAttribute('aria-expanded', open);
+      credits.classList.toggle('closed', !open);
+      creditsToggle.querySelector('span').textContent = open ? 'Close source credits' : 'Open source credits';
+    });
+  </script>
+</body>
+</html>

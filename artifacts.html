@@ -1,16 +1,339 @@
----
-title: Artifacts
-permalink: /artifacts/
-layout: page
-subtitle: The objects in this archive, in catalog order.
----
-{%- assign items = site.artifacts | sort: "order" -%}
-{%- if items.size == 0 -%}
-<p>No artifacts yet. Add one in Pages CMS under Artifacts.</p>
-{%- else -%}
-<div class="grid">
-{%- for a in items -%}
-{%- include artifact-card.html item=a -%}
-{%- endfor -%}
-</div>
-{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artifacts · On the Metro.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body class="page-artifacts">
+  <header class="nav">
+    <a class="nav-item" href="index.html">Home</a>
+    <div class="dropdown" id="hub">
+      <button class="nav-item" id="hub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="hub-menu">
+        Artifact Hub
+        <img class="chev" src="assets/chevron-down.svg" alt="">
+      </button>
+      <div class="menu" id="hub-menu" role="menu">
+        <a class="menu-item" role="menuitem" href="artifacts.html">
+          <span class="menu-text">
+            <span class="menu-title">Artifacts and Analysis</span>
+            <span class="menu-more"><span class="menu-desc">View our findings on mega-events and the LA Metro.</span></span>
+          </span>
+          <span class="menu-count">(5 count)</span>
+        </a>
+        <a class="menu-item" role="menuitem" href="argument.html">
+          <span class="menu-text">
+            <span class="menu-title">Our Argument</span>
+            <span class="menu-more"><span class="menu-desc">Read about how our artifacts meet to the bigger question.</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a class="nav-item" href="about.html">About Us</a>
+  </header>
+
+  <main class="artifacts">
+    <section class="art-hero">
+      <h1>Preview our Artifacts.</h1>
+      <p>Click and scroll.</p>
+    </section>
+
+    <div class="art-preview-wrap">
+      <section class="art-preview">
+        <div class="viewer">
+          <div class="viewer-scroll active" data-artifact="1" tabindex="0" aria-label="Mobility Concept Plan pages (scroll)">
+            <img src="assets/artifact1/page1.jpg" alt="Mobility Concept Plan, page 1" width="558" height="726">
+            <img src="assets/artifact1/page2.jpg" alt="Mobility Concept Plan, page 2" width="558" height="726" loading="lazy">
+            <img src="assets/artifact1/page3.jpg" alt="Mobility Concept Plan, page 3" width="558" height="726" loading="lazy">
+            <img src="assets/artifact1/page4.jpg" alt="Mobility Concept Plan, page 4" width="558" height="726" loading="lazy">
+            <img src="assets/artifact1/page5.jpg" alt="Mobility Concept Plan, page 5" width="558" height="726" loading="lazy">
+          </div>
+          <div class="viewer-scroll" data-artifact="2" tabindex="0" aria-label="Mobility Plan Updates presentation pages (scroll)">
+            <img src="assets/artifact2/page1.jpg" alt="Mobility Plan Updates presentations, page 1" width="558" height="426">
+            <img src="assets/artifact2/page2.jpg" alt="Mobility Plan Updates presentations, page 2" width="558" height="426" loading="lazy">
+            <img src="assets/artifact2/page3.jpg" alt="Mobility Plan Updates presentations, page 3" width="558" height="426" loading="lazy">
+            <img src="assets/artifact2/page4.jpg" alt="Mobility Plan Updates presentations, page 4" width="558" height="426" loading="lazy">
+            <img src="assets/artifact2/page5.jpg" alt="Mobility Plan Updates presentations, page 5" width="558" height="426" loading="lazy">
+            <img src="assets/artifact2/page6.jpg" alt="Mobility Plan Updates presentations, page 6" width="558" height="314" loading="lazy">
+            <img src="assets/artifact2/page7.jpg" alt="Mobility Plan Updates presentations, page 7" width="558" height="314" loading="lazy">
+            <img src="assets/artifact2/page8.jpg" alt="Mobility Plan Updates presentations, page 8" width="558" height="314" loading="lazy">
+            <img src="assets/artifact2/page9.jpg" alt="Mobility Plan Updates presentations, page 9" width="558" height="314" loading="lazy">
+          </div>
+          <div class="viewer-scroll" data-artifact="3" tabindex="0" aria-label="2026 FIFA World Cup news coverage pages (scroll)">
+            <img src="assets/artifact3/page1.jpg" alt="News coverage of the 2026 FIFA World Cup, page 1" width="558" height="723">
+            <img src="assets/artifact3/page2.jpg" alt="News coverage of the 2026 FIFA World Cup, page 2" width="558" height="723" loading="lazy">
+            <img src="assets/artifact3/page3.jpg" alt="News coverage of the 2026 FIFA World Cup, page 3" width="558" height="723" loading="lazy">
+            <img src="assets/artifact3/page4.jpg" alt="News coverage of the 2026 FIFA World Cup, page 4" width="558" height="723" loading="lazy">
+            <img src="assets/artifact3/page5.jpg" alt="News coverage of the 2026 FIFA World Cup, page 5" width="558" height="723" loading="lazy">
+            <img src="assets/artifact3/page6.jpg" alt="News coverage of the 2026 FIFA World Cup, page 6" width="558" height="723" loading="lazy">
+          </div>
+          <div class="viewer-scroll" data-artifact="4" tabindex="0" aria-label="2017 LA Metro Board Report pages (scroll)">
+            <img src="assets/artifact4/page1.jpg" alt="2017 LA Metro Board Report, page 1" width="558" height="723">
+            <img src="assets/artifact4/page2.jpg" alt="2017 LA Metro Board Report, page 2" width="558" height="723" loading="lazy">
+            <img src="assets/artifact4/page3.jpg" alt="2017 LA Metro Board Report, page 3" width="558" height="723" loading="lazy">
+            <img src="assets/artifact4/page4.jpg" alt="2017 LA Metro Board Report, page 4" width="558" height="723" loading="lazy">
+            <img src="assets/artifact4/page5.jpg" alt="2017 LA Metro Board Report, page 5" width="558" height="723" loading="lazy">
+            <img src="assets/artifact4/page6.jpg" alt="2017 LA Metro Board Report, page 6" width="558" height="361" loading="lazy">
+          </div>
+          <div class="viewer-scroll" data-artifact="5" tabindex="0" aria-label="Environmental Justice Technical Report pages (scroll)">
+            <img src="assets/artifact5/page1.jpg" alt="Environmental Justice Technical Report for the Inglewood Transit Connector, page 1" width="558" height="722">
+            <img src="assets/artifact5/page2.jpg" alt="Environmental Justice Technical Report for the Inglewood Transit Connector, page 2" width="558" height="722" loading="lazy">
+            <img src="assets/artifact5/page3.jpg" alt="Environmental Justice Technical Report for the Inglewood Transit Connector, page 3" width="558" height="722" loading="lazy">
+            <img src="assets/artifact5/page4.jpg" alt="Environmental Justice Technical Report for the Inglewood Transit Connector, page 4" width="558" height="722" loading="lazy">
+          </div>
+          <a class="pill read-more" data-artifact="1" href="#detail">Navigate to artifact <img src="assets/chevron-right.svg" alt=""></a>
+          <!-- "Navigate to artifact" does the same as "Read more": it scrolls down to the details and materials. -->
+          <a class="pill read-more" data-artifact="2" href="#detail">Navigate to artifact <img src="assets/chevron-right.svg" alt=""></a>
+          <a class="pill read-more" data-artifact="3" href="#detail">Navigate to artifact <img src="assets/chevron-right.svg" alt=""></a>
+          <a class="pill read-more" data-artifact="4" href="#detail">Navigate to artifact <img src="assets/chevron-right.svg" alt=""></a>
+          <a class="pill read-more" data-artifact="5" href="#detail">Navigate to artifact <img src="assets/chevron-right.svg" alt=""></a>
+        </div>
+
+        <div class="list art-list" id="art-list">
+          <div class="list-item art-row active" role="button" tabindex="0" data-artifact="1">
+            <span class="art-row-text">
+              <span class="list-title">2020 Board Mobility Concept Plans</span>
+              <span class="member-more"><span class="list-desc">Initial concept plans by Los Angeles Metro for the 2028 Games.</span></span>
+            </span>
+            <a class="btn read-more" href="#detail">Read more <img class="chev-down" src="assets/chevron-right.svg" alt=""></a>
+          </div>
+          <div class="list-item art-row" role="button" tabindex="0" data-artifact="2">
+            <span class="art-row-text">
+              <span class="list-title">Board Mobility Concept Updates after 2020</span>
+              <span class="member-more"><span class="list-desc">Additional board minute updates on plans for the 2028 Games.</span></span>
+            </span>
+            <a class="btn read-more" href="#detail">Read more <img class="chev-down" src="assets/chevron-right.svg" alt=""></a>
+          </div>
+          <div class="list-item art-row" role="button" tabindex="0" data-artifact="3">
+            <span class="art-row-text">
+              <span class="list-title">New Coverage of the 2026 FIFA World Cup</span>
+              <span class="member-more"><span class="list-desc">Press articles on public sentiment around World Cup 2026 transit and commuter influence.</span></span>
+            </span>
+            <a class="btn read-more" href="#detail">Read more <img class="chev-down" src="assets/chevron-right.svg" alt=""></a>
+          </div>
+          <div class="list-item art-row" role="button" tabindex="0" data-artifact="4">
+            <span class="art-row-text">
+              <span class="list-title">2017-0780 LA Metro Board Report</span>
+              <span class="member-more"><span class="list-desc">Early findings on the ‘28 by 28 Initiative.</span></span>
+            </span>
+            <a class="btn read-more" href="#detail">Read more <img class="chev-down" src="assets/chevron-right.svg" alt=""></a>
+          </div>
+          <div class="list-item art-row" role="button" tabindex="0" data-artifact="5">
+            <span class="art-row-text">
+              <span class="list-title">California Record for the Inglewood Transit Project</span>
+              <span class="member-more"><span class="list-desc">Environmental justice report on major venue connector project.</span></span>
+            </span>
+            <a class="btn read-more" href="#detail">Read more <img class="chev-down" src="assets/chevron-right.svg" alt=""></a>
+          </div>
+        </div>
+      </section>
+      <div class="art-fade"></div>
+    </div>
+
+    <section class="art-detail" id="detail">
+      <div class="art-side">
+        <div class="list art-tabs" role="tablist">
+          <button class="list-item art-tab active" role="tab" aria-selected="true" data-pane="description"><span class="list-title">Description</span></button>
+          <button class="list-item art-tab" role="tab" aria-selected="false" data-pane="analysis"><span class="list-title">AI Analysis</span></button>
+        </div>
+        <div class="materials">
+          <p>Access the Materials</p>
+          <div class="materials-btns active" data-artifact="1">
+            <a class="btn" href="https://libraryarchives.metro.net/dpgtl/olympics/2028/2023-06-mobility-concept-plan-2028-olympics-mcp.pdf" target="_blank" rel="noopener">2020 Mobility Plans PDF</a>
+          </div>
+          <div class="materials-btns" data-artifact="2">
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">2022 Mobility Plans PDF</a>
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">2024 Mobility Plans PDF</a>
+          </div>
+          <div class="materials-btns" data-artifact="3">
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">LAist PDF</a>
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">The Spectrum PDF</a>
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">Santa Monica Daily Press PDF</a>
+          </div>
+          <div class="materials-btns" data-artifact="4">
+            <!-- The design gives no link for this one yet -->
+            <a class="btn" aria-disabled="true">2017 Board Report</a>
+          </div>
+          <div class="materials-btns" data-artifact="5">
+            <a class="btn" href="https://drive.google.com/drive/u/0/folders/1QnE8T14BDnn4d0SDsVDNISWfmJXAVxnw" target="_blank" rel="noopener">[ITP] Environmental Justice PDF</a>
+          </div>
+        </div>
+      </div>
+      <div class="panes" id="panes">
+        <div class="pane active" role="tabpanel" data-artifact="1" data-pane="description">
+          <p>This document outlines LA Metro's original vision for using the 2028 Olympic and Paralympic Games as an opportunity to improve Los Angeles's public transportation infrastructure, even after the Games end. This plan was developed in December 2020 after the Metro Board of Directors' approval of Motion 42, which called for the development of permanent transportation improvements to prepare for the 2028 Games. The plan’s primary goal was  to allow all spectators to access Olympic venues across Los Angeles through public transportation, walking, or cycling. This is important given Los Angeles's reliance on cars which is shown through  the city's extensive highway systems. The plan’s secondary focus was on creating a more accessible and equitable transit system. This was  particularly for underserved communities and people with disabilities. They also wanted to improve  safety, create jobs, and reduce environmental impacts. In this plan, they also reflect on what they could improve about their plan from the 1984 Los Angeles Olympics. They concluded that while the previous transportation strategy was successful in efficiency, it provided only a temporary solution and did not change people’s habits to taking public transportation. To prevent this from happening again, Metro chose to emphasize more permanent infrastructure improvements by also trying to change public perceptions of transit. The Metro also identified the 2026 FIFA World Cup as an opportunity to test its transportation strategies during another global sporting event ahead of the Olympics. This artifact serves as the starting point for our archive, documenting Metro's initial vision of shifting Los Angeles away from its car-centered culture. Through subsequent artifacts, we will examine whether infrastructure developments and major sporting events have brought Los Angeles closer to achieving this plan.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="1" data-pane="analysis" aria-hidden="true">
+          <img src="assets/artifact1/ai-analysis.png" alt="Topic modeling results: Jaccard similarity, theme coverage and topic keywords for LDA and BERTopic" width="548" height="319">
+          <p>For Metro's Mobility Concept Plan (Artifact 1), we used two topic modeling methods to identify dominant, recurring themes: LDA and BERTopic. We first manually identified five themes in the document: equity, accessibility, sustainability, infrastructure expansion, and traffic management. Before running the models, we added custom stop words such as "Metro," "Games," and "plan" because they don’t tell us much about the document’s actual themes, but show up quite a lot. We then used Jaccard similarity to compare our manually selected keywords with the ten keywords generated for each topic by both models. LDA had an average Jaccard similarity of 8.21%, while BERTopic had an average of 3.08%. LDA also had keyword matches for 60% of our manual themes, compared to 40% for BERTopic. One limitation is that we set LDA to generate five topics, while BERTopic automatically generated two more general topics, which gave LDA more opportunities to match our keywords. Neither model had exact keyword matches for equity or sustainability, which we thought were important priorities in Metro's original plan. Even though topic modeling can be useful in identifying general themes in longer documents, we don’t think it is ready for independent use in archives because it can overlook important themes. As a guardrail, archivists should consider model settings, add custom stop words, and manually review the generated topics to ensure that important themes like equity and sustainability are not overlooked.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="2" data-pane="description" aria-hidden="true">
+          <p>These two presentations provide updates on LA Metro's progress in preparing Los Angeles's transportation system for the 2028 Olympics. The presentations show how Metro's plans have developed as the event draws near, including changes in project priorities, infrastructure improvements, and transportation operations. The January 2022 presentation was simpler since it was created early on in the planning process, it focuses on approvals for 200 potential projects outlined in Motion 42, evaluating them based on their benefits during the Olympics, benefits for disadvantaged communities, and permanent benefits after the Olympics end. This shows how Metro is continuing to emphasize the importance of serving disadvantaged communities and meeting the transportation needs of the Olympics written in its initial plan. The September 2024 presentation focuses more in-depth on the implementation of specific projects, including dedicated bus lanes, mobility hubs, station improvements, and better connections between transit stations and Olympic venues. They emphasize how these “legacy” projects will make the city feel more safe and accessible, creating a culture for people to want to take the Metro. By comparing these presentations, we can examine whether priorities from the original plan, such as equity, accessibility, and long-term transportation improvements, remain at the forefront as the Olympics get closer.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="2" data-pane="analysis" aria-hidden="true">
+          <img src="assets/artifact2/ai-analysis.png" alt="Charts of priority similarity by document and relative priority similarity for the 2022 and 2024 updates" width="548" height="531">
+          <p>We used the SentenceTransformer model to convert text into embeddings based on meaning and cosine similarity to measure how similar they are. We compared LA Metro's 2022 and 2024 Mobility Plan Update presentations (Artifact 2) to the original Mobility Concept Plan (Artifact 1) to identify changes in priorities throughout the years. The similarity scores of 0.794 in 2022 and 0.879 in 2024 suggest that both presentations discuss similar ideas to the original plan, with the 2024 presentation being more closely related. We also compared each document to six priorities: equity, accessibility, sustainability, long-term infrastructure improvements, funding, and Games operations. All six priorities had lower similarity scores in the 2024 presentation compared to the original plan, but equity and accessibility saw the largest increases from 2022 to 2024, while funding and Games operations decreased. These results challenged our initial hypothesis that Metro would shift its focus toward short-term Olympic needs as it got closer to the Games. When manually reviewing the presentations, we saw that AI accurately identified relevant connections, such as relating dedicated bus lanes in disadvantaged communities to equity. The scores alone could be misleading when comparing a detailed written report to presentations that rely more on visuals and verbal explanations. For further analysis, we would look to the transcripts from these meetings. We think semantic similarity is ready for use in archives to identify connections between themes across documents. As a guardrail, archivists should consider differences in document formats and manually review AI-identified passages before drawing conclusions about changes in priorities.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="3" data-pane="description" aria-hidden="true">
+          <p>These three news articles, published during the 2026 FIFA World Cup, show how Los Angeles's newly improved public transportation system performed during another major global sporting event prior to the 2028 Olympics. As mentioned in the Mobility Concept Plan (Artifact 1), the LA Metro identified the World Cup as an opportunity to test its transportation strategies and change public perceptions of transit. The LAist article focuses on the increase in ridership, reporting over 100,000 shuttle rides to and from SoFi Stadium during the first four matches. However, the article also acknowledges challenges such as long wait times. The Spectrum News article highlights positive experiences from both local and international visitors, who found the shuttle services easy to navigate, affordable, and more convenient than expected. The article also brings up areas for improvement, such as signage around the stadium and the need for additional federal funding. The Associated Press article, published in the Santa Monica Daily Press, focuses more on how Metro used the World Cup as an opportunity to introduce people to public transportation and change negative perceptions of its safety and reliability. It also highlights Metro's efforts to encourage ridership through watch parties, social media, and improved payment options. Unlike the previous artifacts, which come directly from LA Metro, these articles provide actual residents and visitor’s perspectives on what they thought of the Metro’s plans. By comparing coverage from different news outlets, we can examine how each article presents Metro's successes and challenges, and their thoughts on if the plan is ready for the Games.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="3" data-pane="analysis" aria-hidden="true">
+          <img src="assets/artifact3/ai-analysis.png" alt="Charts of average sentence sentiment by outlet and VADER and RoBERTa sentiment distributions for Associated Press, LAist and Spectrum News" width="548" height="401">
+          <p>We used VADER and RoBERTa (sentiment analysis tools) to compare how positively each news outlet portrayed Metro's performance in transporting visitors during the 2026 World Cup. Both models identified Spectrum News as having the most positive average sentiment, with scores of 0.274 and 0.423, respectively. This aligned with what we read in the articles, as Spectrum News focused more on positive rider experiences, affordability, and safety. While all three articles had positive overall sentiment scores, only Spectrum News had clearly positive scores when discussing the Olympics. When manually reviewing individual sentences, we noticed that VADER classified the Associated Press's description of the World Cup as an early test run for the Olympics as negative, while RoBERTa more accurately classified it as neutral. The article highlights the progress made in expanding public transit infrastructure, but also recognizes that there is still work to be done to address the city's ongoing transportation challenges. We think sentiment analysis is useful for identifying general differences in media coverage but is not ready for independent use in archives because it easily overlooks nuances in language. As a guardrail, archivists should compare multiple sentiment analysis models and manually review sentences in context.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="4" data-pane="description" aria-hidden="true">
+          <p>The Los Angeles Metro Board introduced the <strong>Twenty-Eight by ‘28 Initiative </strong>in a 2017 report, proposing to complete 28 large transportation projects across Los Angeles County before the 2028 Olympic and Paralympic Games. The initiative leverages the global-scale event to advance infrastructure needs across the city, such as expanding public transportation access, eliminating travel bottlenecks, and connecting regions to epicenters like stadiums. The project itinerary included an array of rail extensions, highway construction ideas, rapid transit advancements, and bicycle lane proposals. A total of 17 projects were aimed to be completed in the time before the Games, but the report added 8 more projects to the counter with ambitious timelines, given increased funding and resources down the line. The report also accounted for financial constraints, giving a capital cost estimate of $23.9 billion after projected revenue. Different from a finalized agreement, this report acted as an early vision of how the Olympic Games would affect local transportation, capital investments, and priority infrastructure needs. It provides one of the earliest conversations in regards to planning the LA28 Games, offering insight into expectations for the city’s transformation before budget and feasibility considerations. This report also served as a foundation for debates around infrastructure investments and lasting benefits in subsequent board reports – and those can be found in this gallery!</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="4" data-pane="analysis" aria-hidden="true">
+          <img src="assets/artifact4/ai-analysis.png" alt="Bar charts of the most frequent terms in the 2017 and 2024 reports: policy or access terms, and transport mode or infrastructure terms" width="548" height="502">
+          <p>For the LA Metro’s 2017 Board Report (Artifact 4), I cross-analyzed with the 2024 Board Report Presentation (Artifact 3) using named entity recognition (NER), keyword analysis, and image extraction to give a thoughtful comparison. The notebook findings identified recurring entities like names, terminology, or figures, plus images and relationships that remained throughout the 7-year gap. We wanted to evaluate any changes in metro-infrastructure priorities. This would give us insight into what plans made it through rounds of review for the 2028 Olympic Games. Although the two artifacts are in different formats, we can still make thoughtful inferences. After running NER and linking language to context, we compared the mention counts of frequent language such as “equitable” and “bus”. We noticed that “safety”, “bus”, “mobility hub”, and “station” all had extensive mention growth in 2024, which could suggest higher priority on safe and accessible transit. AI in this context is extremely helpful in identifying terms and counting, however, it struggles to account for format, context, and can sometimes misidentify terms that are similar. I think with more planning and vetting with other methods aside from NER, you can get an accurate reading of terminology. I would say overall, AI is beneficial if you’re trying to build increased understanding, but you will need a human to check off.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="5" data-pane="description" aria-hidden="true">
+          <p>The Inglewood Transit Connector proposed a connector-transit line between the Metro K Line in Downtown Inglewood and the sports venue hub including SoFi Stadium, the Forum, and the recently constructed Intuit Dome. This project was approved back in 2022, representing an initiative to meet growing transportation demands in entertainment and international sports districts. The project also includes Environmental Justice Technical Report, informed by the California Environmental Quality Act (CEQA). This documents look at how socioeconomic and environmental conditions can be affected by future operations; its overarching goal being to reduce the amount of extraneous local impact. The outlined conditions city planners are worried about are air quality, traffic, overall noise, and neighborhood affect. The report also talks about demographic considerations, like racial background and household income, treading carefully to see if housing market prices and expenses could shoot up due to a rapid urban influx. This artifact provides a birds-eye view into an actual large-scale alteration, and as they are subjected to environmental justice. Knowing the realistic setbacks in these reports gives us a contextualized understanding of the effects of construction, local sentiment priorities in decision-making, and how balance is struck with current infrastructure.</p>
+        </div>
+        <div class="pane" role="tabpanel" data-artifact="5" data-pane="analysis" aria-hidden="true">
+          <img src="assets/artifact5/ai-analysis.png" alt="Table of sentence counts per theme and a heatmap of predicted themes across the report's PDF pages" width="548" height="470">
+          <p>We used several NLP (natural language processing) techniques to see how the Environmental Justice Report communicated the effects of construction on surrounding communities. After cleaning some of the PDF text, I used keyword frequency and TF-IDF, which identified recurring terminology and thematic foci of the text. Then, I applied a pre-trained zero shot classification model to align sentences throughout the PDF with six overarching themes including environmental burden, demographics, and regulatory compliance as three primary examples. Comparing the frequency of these categories and visualizing their distribution was how I could discern what received the most consideration, and therefore was a higher priority. One limitation I made out of this model is that it relies heavily on context similarities and might trace over small passages or misinterpret language. It also cannot place value on any categories, so I couldn’t find out my categories’ proposed benefits and outcomes. NLP is great for synthesizing topics in long PDFs, but it lacks independence due to often oversimplifying complex discussions. Archivists can supervise the use of this tool to make general conclusions and build context around lengthy passages that would be time consuming to comb through.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-collage art-collage" aria-hidden="true">
+      <div class="about-collage-inner">
+        <img class="c" src="assets/img5.png" alt="" style="left:467px;top:307px;width:370px;height:246px">
+        <img class="c" src="assets/img1.png" alt="" style="left:0;top:228px;width:232px;height:203px">
+        <img class="c c2" src="assets/img2.png" alt="" style="left:334px;top:0;width:180px;height:217px">
+        <img class="c" src="assets/img3.png" alt="" style="left:267px;top:251px;width:164px;height:226px">
+        <img class="c" src="assets/img4.png" alt="" style="left:64px;top:75px;width:202px;height:114px">
+        <img class="c" src="assets/img6.png" alt="" style="left:581px;top:108px;width:300px;height:168px">
+      </div>
+      <div class="about-collage-fade"></div>
+    </section>
+  </main>
+
+  <script>
+    // Page transitions: ease content out, then navigate (the new page eases in via CSS).
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+        e.preventDefault();
+        if (reduce) { location.href = url.href; return; }
+        document.documentElement.classList.add('is-leaving');
+        setTimeout(() => { location.href = url.href; }, 280);
+      });
+      // Coming back via the browser's back button can restore the faded-out page; reset it.
+      addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+    })();
+  </script>
+  <script>
+    // Artifact Hub dropdown (inlined so it works however the page is opened)
+    (() => {
+      const hub = document.getElementById('hub');
+      const toggle = document.getElementById('hub-toggle');
+      const setOpen = open => { toggle.setAttribute('aria-expanded', open); hub.classList.toggle('open', open); };
+      toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!hub.classList.contains('open')); });
+      // Any [data-open-hub] link (e.g. "Artifact Hub" in the footer) opens the menu at the top of the page.
+      document.querySelectorAll('[data-open-hub]').forEach(el => el.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (getComputedStyle(hub.closest('.nav')).position !== 'fixed') window.scrollTo({ top: 0, behavior: 'smooth' });
+        setOpen(true); toggle.focus({ preventScroll: true });
+      }));
+      hub.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', e => { if (!hub.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && hub.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // Scroll hand-off: the preview box scrolls on its own, but it must never trap the page.
+    // While the page itself is moving, or when the box is already at its top/bottom edge in the
+    // direction you're scrolling, the wheel / trackpad motion goes to the page instead.
+    // (Otherwise, with the pointer over the preview, scrolling back up can stall part-way.)
+    let lastPageScroll = 0;
+    addEventListener('scroll', () => { lastPageScroll = performance.now(); }, { passive: true });
+    document.querySelectorAll('.viewer-scroll').forEach(box => {
+      box.addEventListener('wheel', e => {
+        if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;   // pinch-zoom / sideways: leave alone
+        const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+        e.preventDefault();
+        if (performance.now() - lastPageScroll < 200) {            // page is mid-scroll: keep it moving
+          window.scrollBy({ top: dy, behavior: 'instant' });
+          return;
+        }
+        // Otherwise the box takes what it can, and any leftover motion carries on to the page.
+        const room = dy < 0 ? box.scrollTop : box.scrollHeight - box.clientHeight - box.scrollTop;
+        const used = Math.sign(dy) * Math.min(Math.abs(dy), Math.max(0, room));
+        if (used) box.scrollTop += used;
+        if (dy - used) window.scrollBy({ top: dy - used, behavior: 'instant' });
+      }, { passive: false });
+    });
+
+    // Artifact selection (rows) + Description / AI Analysis tabs
+    const detail = document.getElementById('detail');
+    const panes = document.getElementById('panes');
+    const tabs = [...document.querySelectorAll('.art-tab')];
+    const rows = [...document.querySelectorAll('.art-row[data-artifact]')];
+    const state = { artifact: '1', pane: 'description' };
+
+    // Height of the text column follows the active pane, easing between sizes.
+    const fitPanes = () => {
+      const p = panes.querySelector('.pane.active');
+      if (p) panes.style.height = p.offsetHeight + 'px';
+    };
+    function render() {
+      rows.forEach(r => {
+        const on = r.dataset.artifact === state.artifact;
+        r.classList.toggle('active', on);
+        r.setAttribute('aria-pressed', on);
+      });
+      document.querySelectorAll('.viewer-scroll, .pill, .materials-btns').forEach(el => {
+        el.classList.toggle('active', el.dataset.artifact === state.artifact);
+      });
+      document.querySelectorAll('.pill').forEach(p => { p.hidden = p.dataset.artifact !== state.artifact; });
+      tabs.forEach(t => {
+        const on = t.dataset.pane === state.pane;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on);
+      });
+      panes.querySelectorAll('.pane').forEach(p => {
+        const on = p.dataset.artifact === state.artifact && p.dataset.pane === state.pane;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-hidden', !on);
+      });
+      fitPanes();
+    }
+    function selectArtifact(id) {
+      if (id === state.artifact) return;
+      state.artifact = id;
+      state.pane = 'description';
+      document.querySelectorAll('.viewer-scroll').forEach(v => { v.scrollTop = 0; });
+      render();
+    }
+    rows.forEach(r => {
+      r.addEventListener('click', e => { if (!e.target.closest('.read-more')) selectArtifact(r.dataset.artifact); });
+      r.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === r) { e.preventDefault(); selectArtifact(r.dataset.artifact); }
+      });
+    });
+    tabs.forEach(t => t.addEventListener('click', () => { state.pane = t.dataset.pane; render(); }));
+    // "Read more" smoothly scrolls down to the Description / AI Analysis section
+    document.querySelectorAll('.read-more').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();
+      detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    addEventListener('resize', fitPanes);
+    panes.querySelectorAll('img').forEach(img => img.addEventListener('load', fitPanes));
+    render();
+  </script>
+</body>
+</html>

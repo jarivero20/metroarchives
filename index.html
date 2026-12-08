@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the Metro.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=23">
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-item" href="index.html">Home</a>
+    <div class="dropdown" id="hub">
+      <button class="nav-item" id="hub-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="hub-menu">
+        Artifact Hub
+        <img class="chev" src="assets/chevron-down.svg" alt="">
+      </button>
+      <div class="menu" id="hub-menu" role="menu">
+        <a class="menu-item" role="menuitem" href="artifacts.html">
+          <span class="menu-text">
+            <span class="menu-title">Artifacts and Analysis</span>
+            <span class="menu-more"><span class="menu-desc">View our findings on mega-events and the LA Metro.</span></span>
+          </span>
+          <span class="menu-count">(5 count)</span>
+        </a>
+        <a class="menu-item" role="menuitem" href="argument.html">
+          <span class="menu-text">
+            <span class="menu-title">Our Argument</span>
+            <span class="menu-more"><span class="menu-desc">Read about how our artifacts meet to the bigger question.</span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+    <a class="nav-item" href="about.html">About Us</a>
+  </header>
+
+  <main>
+    <!-- Scroll-driven stage: pinned while the collage spreads out (design 1:24 → 57:2) -->
+    <section class="scrolly" id="scrolly">
+      <div class="stage">
+        <div class="canvas" id="canvas">
+          <div class="hero" id="hero">
+            <div class="hero-title">
+              <h1>On the Metro.</h1>
+              <p>From 2017 to the future 2028 Olympic and Paralympic Games, this archive looks at how mega-events in Los Angeles reshape a car-centered city into a public transit-dependent one for the world’s visitors.</p>
+            </div>
+            <div class="hero-intro">
+              <p>Welcome to the Metro archive! This document-first archive brings various transit project discussion together, along with public-facing articles.<br><br>Here, you’ll get to uncover the mysteries behind transit infrastructure and what ideas actually get built.</p>
+              <a class="btn" href="#scrolly" id="uncover">Uncover more <img src="assets/chevron-right.svg" alt=""></a>
+            </div>
+          </div>
+
+          <!-- data-a = collapsed position, data-b = spread position (canvas px) -->
+          <img class="c" src="assets/img5.png" alt="" style="width:370px;height:246px" data-a="784,736" data-b="1046,577" data-d="0.10">
+          <img class="c" src="assets/img1.png" alt="" style="width:232px;height:203px" data-a="317,657" data-b="123,620" data-d="0.04">
+          <img class="c c2" src="assets/img2.png" alt="" style="width:180px;height:217px" data-a="651,429" data-b="635,140" data-d="0">
+          <img class="c" src="assets/img3.png" alt="" style="width:164px;height:226px" data-a="584,680" data-b="611,691" data-d="0.14">
+          <img class="c" src="assets/img4.png" alt="" style="width:202px;height:114px" data-a="381,504" data-b="239,311" data-d="0.02">
+          <img class="c" src="assets/img6.png" alt="" style="width:300px;height:168px" data-a="898,537" data-b="1056,237" data-d="0.06">
+
+          <div class="fade"></div>
+          <p class="tagline" id="tagline"><em>transit. venues. tourists. routes.</em><br><span>what makes transit impactful?</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-title">Thank you visiting our archive!</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="#" data-open-hub>Artifact Hub</a>
+      <a href="about.html">About us</a>
+      <a class="btn" href="mailto:jarivero20@g.ucla.edu">Have any questions? <img src="assets/chevron-right.svg" alt=""></a>
+    </div>
+  </footer>
+
+  <script>
+    // Page transitions: ease content out, then navigate (the new page eases in via CSS).
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === '_blank' || a.hasAttribute('download')) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname === location.pathname) return;
+        e.preventDefault();
+        if (reduce) { location.href = url.href; return; }
+        document.documentElement.classList.add('is-leaving');
+        setTimeout(() => { location.href = url.href; }, 280);
+      });
+      // Coming back via the browser's back button can restore the faded-out page; reset it.
+      addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+    })();
+  </script>
+  <script>
+    // Artifact Hub dropdown (inlined so it works however the page is opened)
+    (() => {
+      const hub = document.getElementById('hub');
+      const toggle = document.getElementById('hub-toggle');
+      const setOpen = open => { toggle.setAttribute('aria-expanded', open); hub.classList.toggle('open', open); };
+      toggle.addEventListener('click', e => { e.stopPropagation(); setOpen(!hub.classList.contains('open')); });
+      // Any [data-open-hub] link (e.g. "Artifact Hub" in the footer) opens the menu at the top of the page.
+      document.querySelectorAll('[data-open-hub]').forEach(el => el.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (getComputedStyle(hub.closest('.nav')).position !== 'fixed') window.scrollTo({ top: 0, behavior: 'smooth' });
+        setOpen(true); toggle.focus({ preventScroll: true });
+      }));
+      hub.querySelectorAll('.menu-item').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', e => { if (!hub.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && hub.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // --- Scroll-driven collage spread ---
+    const DESIGN_W = 1512, DESIGN_H = 1000;
+    const scrolly = document.getElementById('scrolly');
+    const canvas = document.getElementById('canvas');
+    const hero = document.getElementById('hero');
+    const tagline = document.getElementById('tagline');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pics = [...canvas.querySelectorAll('.c')].map(el => {
+      const [ax, ay] = el.dataset.a.split(',').map(Number);
+      const [bx, by] = el.dataset.b.split(',').map(Number);
+      el.style.left = ax + 'px'; el.style.top = ay + 'px';
+      return { el, dx: bx - ax, dy: by - ay, d: +el.dataset.d || 0 };
+    });
+    const clamp = v => Math.min(1, Math.max(0, v));
+    const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const range = (p, a, b) => clamp((p - a) / (b - a));
+
+    const SPREAD_DIST = 900;      // px of scrolling while the stage is pinned
+    const FOCUS_Y = 560;          // design-y kept centred in the window while pinned
+    const stage = scrolly.querySelector('.stage');
+    let stickyTop = 0;
+    function fit() {
+      // Match Figma sizes 1:1; only shrink when the window is narrower than the design.
+      const s = Math.min(document.documentElement.clientWidth / DESIGN_W, 1);
+      const stageH = DESIGN_H * s, vh = innerHeight;
+      canvas.style.setProperty('--s', s);
+      stage.style.height = stageH + 'px';
+      scrolly.style.height = stageH + SPREAD_DIST + 'px';
+      // Pin so the collage stays in view; never leave a gap above or below the stage.
+      stickyTop = Math.min(0, Math.max(vh - stageH, vh / 2 - FOCUS_Y * s));
+      stage.style.top = stickyTop + 'px';
+    }
+    function target() {
+      return clamp((scrollY - (scrolly.offsetTop - stickyTop)) / SPREAD_DIST);
+    }
+    function render(p) {
+      for (const { el, dx, dy, d } of pics) {
+        const e = easeInOutCubic(range(p, d, d + 0.8));
+        el.style.transform = `translate(${dx * e}px, ${dy * e}px)`;
+      }
+      const h = easeInOutCubic(range(p, 0, 0.45));
+      hero.style.opacity = 1 - h;
+      hero.style.transform = `translateY(${-60 * h}px)`;
+      hero.style.pointerEvents = h > 0.5 ? 'none' : '';
+      const t = easeInOutCubic(range(p, 0.55, 0.95));
+      tagline.style.opacity = t;
+      tagline.style.transform = `translateY(${16 * (1 - t)}px)`;
+    }
+
+    // Smoothly chase the scroll position so motion eases instead of snapping.
+    let shown = target(), raf = 0;
+    function tick() {
+      const goal = target();
+      shown += (goal - shown) * (reduce ? 1 : 0.12);
+      if (Math.abs(goal - shown) < 0.0005) shown = goal;
+      render(shown);
+      raf = shown === goal ? 0 : requestAnimationFrame(tick);
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', () => { fit(); kick(); });
+    fit(); render(shown);
+
+    // "Uncover more" scrolls down through the collage spread.
+    document.getElementById('uncover').addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: scrolly.offsetTop - stickyTop + SPREAD_DIST, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
